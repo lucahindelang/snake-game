@@ -1,0 +1,76 @@
+/* ==========================================================================
+   luca.hindelang – gemeinsames Design für kleine Web-Projekte
+   Schwarz / Weiß / Pink wie www.lucahindelang.com
+   ========================================================================== */
+:root {
+  --ink: #0a0a0a; --muted: rgba(10,10,10,.56); --line: rgba(10,10,10,.1);
+  --pink: #c12872; --pink-dark: #a91f63; --pink-soft: rgba(193,40,114,.09);
+  --mono: ui-monospace, "Cascadia Code", "JetBrains Mono", Consolas, monospace;
+  --ease: cubic-bezier(.2,.7,.2,1);
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0; min-height: 100vh; min-height: 100dvh; color: var(--ink); font-family: var(--mono);
+  background-color: #f3f3f4;
+  background-image: linear-gradient(rgba(10,10,10,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(10,10,10,.035) 1px, transparent 1px);
+  background-size: 40px 40px; -webkit-font-smoothing: antialiased;
+}
+::selection { background: var(--pink); color: #fff; }
+:focus-visible { outline: 2px solid var(--pink); outline-offset: 2px; }
+button, input, select { font: inherit; }
+
+.lh-shell { width: min(100% - 20px, 860px); margin: 0 auto; padding: 14px 0 24px; }
+.lh-panel { background: #fff; border: 1px solid var(--line); border-radius: 16px; overflow: hidden;
+  box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 16px 40px -24px rgba(0,0,0,.35); }
+
+/* Kopfzeile */
+.lh-head { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-bottom: 1px solid var(--line); }
+.lh-logo { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 40px; height: 40px;
+  border-radius: 10px; background: var(--ink); color: #fff; text-decoration: none; font-size: 13px; font-weight: 800;
+  letter-spacing: -.04em; white-space: nowrap; transition: background .25s, transform .25s var(--ease); }
+.lh-logo span { color: var(--pink); transition: color .25s; }
+.lh-logo:hover { background: var(--pink); transform: rotate(-6deg); }
+.lh-logo:hover span { color: #fff; }
+.lh-title { margin-right: auto; min-width: 0; }
+.lh-eyebrow { margin: 0 0 2px; color: var(--pink); font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.lh-eyebrow::before { content: "// "; opacity: .7; }
+.lh-title h1 { margin: 0; font-size: 21px; letter-spacing: -.02em; line-height: 1.15; }
+.lh-gh { flex: none; display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 12px; border: 1px solid var(--line);
+  border-radius: 9px; color: var(--ink); text-decoration: none; font-size: 13px; font-weight: 700; transition: border-color .2s, color .2s; }
+.lh-gh:hover { border-color: var(--pink); color: var(--pink); }
+.lh-gh svg { width: 16px; height: 16px; }
+
+.lh-body { padding: 20px 16px 22px; }
+.lh-hint { margin: 0 0 14px; color: var(--muted); font-size: 13.5px; }
+.lh-hint kbd { display: inline-block; padding: 1px 6px; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 5px; font: inherit; font-size: 12px; color: var(--ink); background: #fafafa; }
+
+/* Bedienelemente */
+.lh-btn, .lh-body button { min-height: 44px; padding: 0 18px; border: 0; border-radius: 10px; background: var(--pink); color: #fff;
+  font-weight: 700; cursor: pointer; transition: background .2s, transform .15s var(--ease), box-shadow .2s; }
+.lh-btn:hover, .lh-body button:hover { background: var(--pink-dark); box-shadow: 0 8px 18px -10px rgba(193,40,114,.8); }
+.lh-btn:active, .lh-body button:active { transform: translateY(1px); }
+.lh-body input[type="number"], .lh-body input[type="text"] {
+  min-height: 44px; padding: 0 12px; border: 1px solid var(--line); border-radius: 10px; background: #fff; color: var(--ink);
+  font-size: 16px; transition: border-color .2s, box-shadow .2s; }
+.lh-body input:focus { outline: none; border-color: var(--pink); box-shadow: 0 0 0 3px var(--pink-soft); }
+
+/* Spielfläche (Canvas) */
+.lh-stage { display: grid; place-items: center; padding: 14px; border-radius: 14px; background: var(--ink); }
+.lh-stage canvas { display: block; max-width: 100%; height: auto !important; border-radius: 8px; touch-action: none; }
+
+/* Fußzeile */
+.lh-foot { display: flex; justify-content: center; gap: 18px; padding: 16px 8px 4px; font-size: 12.5px; }
+.lh-foot a { color: var(--muted); text-decoration: none; }
+.lh-foot a:hover { color: var(--pink); }
+
+@media (max-width: 560px) {
+  .lh-shell { width: calc(100% - 12px); padding-top: 6px; }
+  .lh-head { padding: 12px; }
+  .lh-title h1 { font-size: 18px; }
+  .lh-gh span { display: none; }
+  .lh-gh { width: 40px; padding: 0; justify-content: center; }
+  .lh-body { padding: 16px 12px 18px; }
+  .lh-stage { padding: 8px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
